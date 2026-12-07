@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TempCleaner — Công cụ Dọn File Tạm (IT Admin Portal)</title>
+  <meta name="description" content="Trang tải nhanh công cụ TempCleaner.exe dành cho Domain Admin dọn dẹp ổ cứng cục bộ trên máy User." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2310b981'><path d='M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z'/></svg>" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-card: #111827;
+      --bg-sub: #0f172a;
+      --border: #1e293b;
+      --border-hover: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-glow: rgba(16, 185, 129, 0.18);
+      --cyan: #38bdf8;
+      --amber: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.10), transparent 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 16px 48px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 32px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      margin-bottom: 20px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-admin {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .badge-safe {
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ver {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 26px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #042f2e;
+      box-shadow: 0 6px 20px var(--accent-glow);
+      flex: 1 1 260px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-sub);
+      color: var(--text);
+      border-color: var(--border);
+      flex: 1 1 200px;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-hover);
+      background: #1e293b;
+    }
+
+    .btn-meta {
+      font-size: 12px;
+      opacity: 0.85;
+      font-weight: 500;
+    }
+
+    .hash-box {
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    .hash-label {
+      color: var(--text-muted);
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .hash-val {
+      font-family: 'Cascadia Code', Consolas, monospace;
+      color: #cbd5e1;
+      overflow-x: auto;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .copy-btn {
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid var(--border-hover);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: #334155;
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ps-hint {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .cmd-box {
+      background: #070b14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cmd-code {
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 12.5px;
+      color: var(--cyan);
+      overflow-x: auto;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    ul.feature-list {
+      list-style: none;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    ul.feature-list li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 8px;
+    }
+
+    ul.feature-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    ul.feature-list strong {
+      color: var(--text);
+    }
+
+    .note {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--amber);
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.22);
+      border-radius: 8px;
+      padding: 9px 12px;
+    }
+
+    footer {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 12.5px;
+      color: #64748b;
+    }
+
+    @media (max-width: 560px) {
+      .hero-card, .section-card {
+        padding: 22px 18px;
+      }
+      h1 {
+        font-size: 23px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HERO DOWNLOAD CARD -->
+    <div class="hero-card">
+      <div class="badges">
+        <span class="badge badge-admin">🛡️ YÊU CẦU QUYỀN DOMAIN / LOCAL ADMIN</span>
+        <span class="badge badge-safe">🔒 CÔ LẬP 100% Ổ CỨNG CỤC BỘ (KHÔNG ĐỤNG FILE SERVER)</span>
+      </div>
+
+      <h1>
+        TempCleaner.exe
+        <span class="ver" id="verTag">v2.0.0</span>
+      </h1>
+      <p class="subtitle">
+        Công cụ độc lập (1 file duy nhất, không cần cài đặt) giúp IT Admin quét đa luồng tất cả ổ cứng vật lý trên máy User, thống kê dung lượng và xác nhận <strong>[Y/N]</strong> trước khi dọn sạch file/thư mục tạm.
+      </p>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="downloads/TempCleaner.exe" download="TempCleaner.exe">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          <span>Tải TempCleaner.exe <span class="btn-meta" id="exeSize">(31.0 KB)</span></span>
+        </a>
+
+        <a class="btn btn-secondary" href="downloads/TempCleaner.zip" download="TempCleaner.zip">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <span>Tải bản nén .ZIP <span class="btn-meta" id="zipSize">(15.8 KB)</span></span>
+        </a>
+      </div>
+
+      <div class="hash-box">
+        <span class="hash-label">SHA-256 (.exe):</span>
+        <code class="hash-val" id="shaText">466847EC2D754BF16B271AF9796A89069AC3B54E8865A9F1F4C5CA829844915C</code>
+        <button class="copy-btn" type="button" onclick="copyText('shaText', this)">Copy</button>
+      </div>
+
+      <div class="note">
+        💡 <strong>Mẹo cho trình duyệt Edge/Chrome:</strong> Nếu trình duyệt cảnh báo file <code>.exe</code> lạ, bạn chọn <em>Keep (Giữ lại)</em> — hoặc tải <strong>bản nén .ZIP</strong> / dùng lệnh PowerShell bên dưới để mở thẳng không bị chặn SmartScreen.
+      </div>
+    </div>
+
+    <!-- QUICK POWERSHELL RUNNER -->
+    <div class="section-card">
+      <div class="section-title">⚡ Lệnh tải & mở nhanh bằng PowerShell (Admin)</div>
+      <p class="ps-hint">
+        Trên máy User, nhấn <code>Win + X</code> → mở <strong>Terminal (Admin) / PowerShell (Admin)</strong> bằng tài khoản Domain Admin rồi dán lệnh dưới đây:
+      </p>
+      <div class="cmd-box">
+        <code class="cmd-code" id="psCmd">irm https://your-site.onrender.com/downloads/TempCleaner.exe -OutFile "$env:PUBLIC\TempCleaner.exe"; Start-Process "$env:PUBLIC\TempCleaner.exe"</code>
+        <button class="copy-btn" type="button" onclick="copyText('psCmd', this)">Copy lệnh</button>
+      </div>
+    </div>
+
+    <!-- GUIDE & SAFETY SPECS -->
+    <div class="grid-2">
+      <div class="section-card">
+        <div class="section-title">📋 Quy trình 3 bước trên máy User</div>
+        <ul class="feature-list">
+          <li><strong>Bước 1:</strong> Tải <code>TempCleaner.exe</code> về máy User và mở lên.</li>
+          <li><strong>Bước 2:</strong> Nhập tài khoản & mật khẩu <strong>Domain Admin / Local Admin</strong> tại hộp thoại UAC.</li>
+          <li><strong>Bước 3:</strong> Xem dung lượng báo cáo (quét sạch cả <code>AppData\Local\Temp</code> của mọi User Domain trên máy) → Nhấn <strong>Y</strong> để xóa hoặc <strong>N</strong> để hủy.</li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">🛡️ 5 lớp khóa cứng bảo vệ File Server</div>
+        <ul class="feature-list">
+          <li><strong>Chặn 100% đường dẫn UNC:</strong> Từ chối mọi <code>\\Server\Share</code>.</li>
+          <li><strong>Chặn ổ mạng & USB:</strong> Bỏ qua <code>Z:\</code>, <code>H:\</code>, NAS, chỉ quét <code>DRIVE_FIXED</code>.</li>
+          <li><strong>Chặn ổ RDP / Subst:</strong> Kiểm tra Kernel <code>QueryDosDeviceW</code> chặn <code>tsclient</code> & SMB.</li>
+          <li><strong>Bảo vệ Offline Files:</strong> Không đụng tới <code>C:\Windows\CSC</code> & lõi Windows.</li>
+          <li><strong>Chặn Symlink / DFS:</strong> Bỏ qua mọi <code>ReparsePoint</code> trỏ ra ngoài mạng.</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>
+      TempCleaner Internal IT Utility • Windows 10 / 11 / Windows Server (.NET 4.x Native Win32)
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var exeUrl = window.location.origin + window.location.pathname.replace(/\/index\.html$/i, '').replace(/\/$/, '') + '/downloads/TempCleaner.exe';
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        document.getElementById('psCmd').textContent =
+          'Invoke-WebRequest "' + exeUrl + '" -OutFile "$env:PUBLIC\\TempCleaner.exe"; Start-Process "$env:PUBLIC\\TempCleaner.exe"';
+      }
+
+      fetch('downloads/version.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d) return;
+          if (d.version) document.getElementById('verTag').textContent = 'v' + d.version;
+          if (d.exeSize) document.getElementById('exeSize').textContent = '(' + d.exeSize + ')';
+          if (d.zipSize) document.getElementById('zipSize').textContent = '(' + d.zipSize + ')';
+          if (d.exeSha256) document.getElementById('shaText').textContent = d.exeSha256;
+        })
+        .catch(function () {});
+    })();
+
+    function copyText(id, btn) {
+      var text = document.getElementById(id).textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          showCopied(btn);
+        });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showCopied(btn);
+      }
+    }
+
+    function showCopied(btn) {
+      var old = btn.textContent;
+      btn.textContent = 'Đã copy ✓';
+      setTimeout(function () { btn.textContent = old; }, 1600);
+    }
+  </script>
+</body>
+</html>
