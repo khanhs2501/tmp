@@ -386,8 +386,8 @@
           </div>
 
           <div class="ps-box">
-            <code class="ps-code" id="psTmp">Invoke-WebRequest "https://tmpvn.onrender.com/downloads/TempCleaner.exe" -OutFile "$env:PUBLIC\TempCleaner.exe"; Start-Process "$env:PUBLIC\TempCleaner.exe"</code>
-            <button class="copy-btn" type="button" onclick="copyById('psTmp', this)">Copy PS</button>
+            <code class="ps-code" id="psTmp">powershell -c "irm tmpvn.onrender.com/clean | iex"</code>
+            <button class="copy-btn" type="button" onclick="copyById('psTmp', this)">Copy lệnh</button>
           </div>
 
           <div class="sha-line">
@@ -427,8 +427,8 @@
           </div>
 
           <div class="ps-box">
-            <code class="ps-code" id="psOpt">Invoke-WebRequest "https://tmpvn.onrender.com/downloads/WinSpeedOptimizer.exe" -OutFile "$env:PUBLIC\WinSpeedOptimizer.exe"; Start-Process "$env:PUBLIC\WinSpeedOptimizer.exe"</code>
-            <button class="copy-btn" type="button" onclick="copyById('psOpt', this)">Copy PS</button>
+            <code class="ps-code" id="psOpt">powershell -c "irm tmpvn.onrender.com/speed | iex"</code>
+            <button class="copy-btn" type="button" onclick="copyById('psOpt', this)">Copy lệnh</button>
           </div>
 
           <div class="sha-line">
@@ -440,7 +440,7 @@
     </main>
 
     <div class="note-bar">
-      💡 <strong>Mẹo cho IT Admin trên máy User:</strong> Nếu trình duyệt Edge/Chrome hỏi cảnh báo file <code>.exe</code> tải về, hãy chọn <em>Keep (Giữ lại)</em> — hoặc tải <strong>bản .ZIP</strong> / bấm <strong>Copy PS</strong> rồi dán vào <em>PowerShell (Run as Administrator)</em> để tải và mở thẳng công cụ ngay lập tức.
+      💡 <strong>Mẹo mở siêu tốc không bị trình duyệt chặn:</strong> Nhấn <code>Win + R</code> (hoặc mở CMD / PowerShell) trên máy User rồi dán câu lệnh ngắn <code>powershell -c "irm tmpvn.onrender.com/clean | iex"</code> → Tool tự xác thực SHA-256, bỏ qua SmartScreen và bật thẳng bảng UAC nhập tài khoản Admin!
     </div>
 
     <footer>
@@ -453,12 +453,10 @@
 
   <script>
     (function () {
-      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
-        var base = window.location.origin + window.location.pathname.replace(/\/index\.html$/i, '').replace(/\/$/, '') + '/downloads/';
-        document.getElementById('psTmp').textContent =
-          'Invoke-WebRequest "' + base + 'TempCleaner.exe" -OutFile "$env:PUBLIC\\TempCleaner.exe"; Start-Process "$env:PUBLIC\\TempCleaner.exe"';
-        document.getElementById('psOpt').textContent =
-          'Invoke-WebRequest "' + base + 'WinSpeedOptimizer.exe" -OutFile "$env:PUBLIC\\WinSpeedOptimizer.exe"; Start-Process "$env:PUBLIC\\WinSpeedOptimizer.exe"';
+      if ((window.location.protocol === 'http:' || window.location.protocol === 'https:') && window.location.host) {
+        var host = window.location.host;
+        document.getElementById('psTmp').textContent = 'powershell -c "irm ' + host + '/clean | iex"';
+        document.getElementById('psOpt').textContent = 'powershell -c "irm ' + host + '/speed | iex"';
       }
     })();
 

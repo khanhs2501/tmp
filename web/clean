@@ -1,0 +1,16 @@
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072
+$ErrorActionPreference = 'Stop'
+$url = 'https://tmpvn.onrender.com/downloads/TempCleaner.exe'
+$sha = '466847EC2D754BF16B271AF9796A89069AC3B54E8865A9F1F4C5CA829844915C'
+$dir = if ($env:PUBLIC) { Join-Path $env:PUBLIC 'RoyalIT' } else { Join-Path $env:TEMP 'RoyalIT' }
+New-Item -ItemType Directory -Path $dir -Force | Out-Null
+$exe = Join-Path $dir 'TempCleaner.exe'
+Write-Host '[ROYAL GROUP IT] Dang tai TempCleaner.exe ...' -ForegroundColor Cyan
+Invoke-WebRequest -Uri $url -OutFile $exe -UseBasicParsing
+if ((Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash -ne $sha) {
+    Remove-Item -LiteralPath $exe -Force -ErrorAction SilentlyContinue
+    throw 'Loi kiem tra toan ven SHA-256!'
+}
+Unblock-File -LiteralPath $exe -ErrorAction SilentlyContinue
+Write-Host '[OK] Da xac thuc SHA-256. Dang mo TempCleaner.exe (Admin UAC)...' -ForegroundColor Green
+Start-Process -FilePath $exe -Verb RunAs

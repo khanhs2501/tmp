@@ -1,0 +1,16 @@
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072
+$ErrorActionPreference = 'Stop'
+$url = 'https://tmpvn.onrender.com/downloads/WinSpeedOptimizer.exe'
+$sha = '98D44E0F887A14F77CF068E32BC1935B514FE08E154322DFAE261D856BB3DFCB'
+$dir = if ($env:PUBLIC) { Join-Path $env:PUBLIC 'RoyalIT' } else { Join-Path $env:TEMP 'RoyalIT' }
+New-Item -ItemType Directory -Path $dir -Force | Out-Null
+$exe = Join-Path $dir 'WinSpeedOptimizer.exe'
+Write-Host '[ROYAL GROUP IT] Dang tai WinSpeedOptimizer.exe ...' -ForegroundColor Cyan
+Invoke-WebRequest -Uri $url -OutFile $exe -UseBasicParsing
+if ((Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash -ne $sha) {
+    Remove-Item -LiteralPath $exe -Force -ErrorAction SilentlyContinue
+    throw 'Loi kiem tra toan ven SHA-256!'
+}
+Unblock-File -LiteralPath $exe -ErrorAction SilentlyContinue
+Write-Host '[OK] Da xac thuc SHA-256. Dang mo WinSpeedOptimizer.exe (Admin UAC)...' -ForegroundColor Green
+Start-Process -FilePath $exe -Verb RunAs
