@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: tempcleaner-portal
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: ./web
+    headers:
+      - path: /downloads/TempCleaner.exe
+        name: Content-Type
+        value: application/octet-stream
+      - path: /downloads/TempCleaner.exe
+        name: Content-Disposition
+        value: attachment; filename="TempCleaner.exe"
+      - path: /downloads/TempCleaner.zip
+        name: Content-Type
+        value: application/zip
+      - path: /downloads/TempCleaner.zip
+        name: Content-Disposition
+        value: attachment; filename="TempCleaner.zip"
+      - path: /downloads/version.json
+        name: Cache-Control
+        value: no-cache
