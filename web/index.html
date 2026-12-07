@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IT Admin Toolkit — Dọn File Tạm & Tăng Tốc Máy Trạm</title>
-  <meta name="description" content="Trang tải nhanh bộ đôi công cụ độc lập TempCleaner.exe và WinSpeedOptimizer.exe dành cho Domain Admin bảo trì máy trạm Windows." />
+  <title>IT Admin Toolkit — Bảo Trì &amp; Cài Đặt Máy Trạm Văn Phòng</title>
+  <meta name="description" content="Bộ 4 công cụ .exe độc lập dành cho Domain Admin: Dọn file tạm, Tăng tốc máy, Cài đặt Microsoft Office gốc và Cài tự động phần mềm văn phòng." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2310b981'><path d='M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z'/></svg>" />
   <style>
     :root {
@@ -19,7 +19,10 @@
       --accent-hover: #059669;
       --cyan: #38bdf8;
       --cyan-hover: #0284c7;
-      --amber: #fbbf24;
+      --amber: #f59e0b;
+      --amber-hover: #d97706;
+      --purple: #a78bfa;
+      --purple-hover: #7c3aed;
     }
 
     * {
@@ -32,17 +35,17 @@
       font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 25% 0%, rgba(16, 185, 129, 0.10), transparent 48%),
-        radial-gradient(circle at 75% 0%, rgba(56, 189, 248, 0.10), transparent 48%);
+        radial-gradient(circle at 20% 0%, rgba(16, 185, 129, 0.10), transparent 45%),
+        radial-gradient(circle at 80% 0%, rgba(56, 189, 248, 0.10), transparent 45%);
       color: var(--text);
-      line-height: 1.58;
+      line-height: 1.56;
       min-height: 100vh;
-      padding: 32px 16px 52px;
+      padding: 28px 16px 52px;
     }
 
     .container {
       width: 100%;
-      max-width: 1040px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
@@ -97,7 +100,7 @@
 
     .tools-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
       gap: 20px;
       margin-bottom: 20px;
     }
@@ -106,20 +109,17 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 26px 26px 24px;
+      padding: 24px 24px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       box-shadow: 0 16px 32px rgba(0, 0, 0, 0.26);
     }
 
-    .tool-card.speed {
-      border-top: 3px solid var(--cyan);
-    }
-
-    .tool-card.clean {
-      border-top: 3px solid var(--accent);
-    }
+    .tool-card.clean  { border-top: 3px solid var(--accent); }
+    .tool-card.speed  { border-top: 3px solid var(--cyan); }
+    .tool-card.office { border-top: 3px solid var(--amber); }
+    .tool-card.apps   { border-top: 3px solid var(--purple); }
 
     .card-tag {
       font-size: 11.5px;
@@ -129,11 +129,13 @@
       margin-bottom: 6px;
     }
 
-    .tag-green { color: var(--accent); }
-    .tag-cyan { color: var(--cyan); }
+    .tag-green  { color: var(--accent); }
+    .tag-cyan   { color: var(--cyan); }
+    .tag-amber  { color: #fbbf24; }
+    .tag-purple { color: var(--purple); }
 
     .tool-title {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -154,15 +156,15 @@
 
     .tool-desc {
       color: var(--text-muted);
-      font-size: 14px;
-      margin-bottom: 14px;
+      font-size: 13.8px;
+      margin-bottom: 13px;
     }
 
     .feature-list {
       list-style: none;
-      font-size: 13.2px;
+      font-size: 13.1px;
       color: #cbd5e1;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .feature-list li {
@@ -175,19 +177,19 @@
       content: "✓";
       position: absolute;
       left: 0;
-      color: var(--accent);
       font-weight: 700;
+      color: var(--accent);
     }
 
-    .tool-card.speed .feature-list li::before {
-      color: var(--cyan);
-    }
+    .tool-card.speed  .feature-list li::before { color: var(--cyan); }
+    .tool-card.office .feature-list li::before { color: #fbbf24; }
+    .tool-card.apps   .feature-list li::before { color: var(--purple); }
 
     .actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .btn {
@@ -197,35 +199,25 @@
       gap: 8px;
       text-decoration: none;
       font-weight: 700;
-      font-size: 14px;
-      padding: 11px 16px;
+      font-size: 13.5px;
+      padding: 10px 15px;
       border-radius: 10px;
       cursor: pointer;
       transition: all 0.15s ease;
       border: 1px solid transparent;
     }
 
-    .btn-green {
-      background: var(--accent);
-      color: #042f2e;
-      flex: 1 1 200px;
-    }
+    .btn-green  { background: var(--accent); color: #042f2e; flex: 1 1 200px; }
+    .btn-green:hover  { background: var(--accent-hover); color: #fff; }
 
-    .btn-green:hover {
-      background: var(--accent-hover);
-      color: #fff;
-    }
+    .btn-cyan   { background: var(--cyan); color: #082f49; flex: 1 1 200px; }
+    .btn-cyan:hover   { background: var(--cyan-hover); color: #fff; }
 
-    .btn-cyan {
-      background: var(--cyan);
-      color: #082f49;
-      flex: 1 1 200px;
-    }
+    .btn-amber  { background: #fbbf24; color: #451a03; flex: 1 1 200px; }
+    .btn-amber:hover  { background: var(--amber-hover); color: #fff; }
 
-    .btn-cyan:hover {
-      background: var(--cyan-hover);
-      color: #fff;
-    }
+    .btn-purple { background: var(--purple); color: #1e1b4b; flex: 1 1 200px; }
+    .btn-purple:hover { background: var(--purple-hover); color: #fff; }
 
     .btn-zip {
       background: var(--bg-sub);
@@ -253,7 +245,7 @@
 
     .ps-code {
       font-family: 'Cascadia Code', Consolas, monospace;
-      font-size: 11.8px;
+      font-size: 12px;
       color: var(--cyan);
       overflow-x: auto;
       white-space: nowrap;
@@ -297,7 +289,7 @@
     .note-bar {
       background: rgba(251, 191, 36, 0.08);
       border: 1px solid rgba(251, 191, 36, 0.22);
-      color: var(--amber);
+      color: #fde68a;
       border-radius: 12px;
       padding: 12px 16px;
       font-size: 13px;
@@ -332,7 +324,7 @@
       font-weight: 700;
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 540px) {
       .tools-grid {
         grid-template-columns: 1fr;
       }
@@ -347,11 +339,11 @@
     <header class="header-box">
       <div class="badges">
         <span class="badge badge-admin">🛡️ YÊU CẦU QUYỀN DOMAIN / LOCAL ADMIN (UAC)</span>
-        <span class="badge badge-safe">🔒 CÔ LẬP 100% MÁY CỤC BỘ (KHÔNG ĐỤNG FILE SERVER &amp; DOMAIN)</span>
+        <span class="badge badge-safe">🔒 4 CÔNG CỤ ĐỘC LẬP TÁCH RIÊNG • AN TOÀN 100% CHO MÁY TRẠM</span>
       </div>
       <h1>IT Admin Workstation Toolkit</h1>
       <p class="lead">
-        Bộ đôi công cụ <code>.exe</code> độc lập siêu nhẹ (tách riêng từng chức năng, không cần cài đặt, không chạy ngầm tốn tài nguyên, luôn hỏi xác nhận <strong>[Y/N]</strong> trước khi thực thi).
+        Bộ 4 công cụ <code>.exe</code> siêu nhẹ tách riêng từng nghiệp vụ bảo trì &amp; cài đặt máy trạm văn phòng (không cần cài đặt, không chạy ngầm tốn tài nguyên, luôn hỏi xác nhận <strong>[Y/N]</strong> rõ ràng).
       </p>
     </header>
 
@@ -371,7 +363,7 @@
             <li>Quét toàn bộ thư mục <code>tmp</code>, <code>temp</code>, <code>*.tmp</code>, <code>Prefetch</code> &amp; tập tin <code>.tmp</code>, <code>.temp</code>, <code>~$*</code>.</li>
             <li>Dọn sạch <code>AppData\Local\Temp</code> của mọi User Domain từng đăng nhập trên máy.</li>
             <li>Khóa cứng 5 lớp: Chặn 100% đường dẫn UNC, ổ mạng <code>Z:\</code>, RDP <code>tsclient</code>, <code>CSC</code> và Symlink.</li>
-            <li>Thống kê tổng dung lượng rõ ràng rồi mới hỏi xác nhận <strong>[Y/N]</strong>.</li>
+            <li>Giữ nguyên phiên đăng nhập trình duyệt &amp; lịch sử tin nhắn Zalo/Viber.</li>
           </ul>
         </div>
 
@@ -391,7 +383,7 @@
           </div>
 
           <div class="sha-line">
-            <span class="sha-val" id="shaTmp">SHA-256: 466847EC2D754BF16B271AF9796A89069AC3B54E8865A9F1F4C5CA829844915C</span>
+            <span class="sha-val">SHA-256: 466847EC2D754BF16B271AF9796A89069AC3B54E8865A9F1F4C5CA829844915C</span>
             <button class="copy-btn" type="button" onclick="copyHash('466847EC2D754BF16B271AF9796A89069AC3B54E8865A9F1F4C5CA829844915C', this)">Copy Hash</button>
           </div>
         </div>
@@ -432,15 +424,97 @@
           </div>
 
           <div class="sha-line">
-            <span class="sha-val" id="shaOpt">SHA-256: 98D44E0F887A14F77CF068E32BC1935B514FE08E154322DFAE261D856BB3DFCB</span>
+            <span class="sha-val">SHA-256: 98D44E0F887A14F77CF068E32BC1935B514FE08E154322DFAE261D856BB3DFCB</span>
             <button class="copy-btn" type="button" onclick="copyHash('98D44E0F887A14F77CF068E32BC1935B514FE08E154322DFAE261D856BB3DFCB', this)">Copy Hash</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOOL 3: OFFICEDEPLOYER -->
+      <section class="tool-card office">
+        <div>
+          <div class="card-tag tag-amber">Công cụ 3 • Cài đặt Bộ Microsoft Office</div>
+          <h2 class="tool-title">
+            OfficeDeployer.exe
+            <span class="ver">26.5 KB</span>
+          </h2>
+          <p class="tool-desc">
+            Tải &amp; cài đặt bộ Microsoft Office nguyên bản trực tiếp từ máy chủ CDN chính chủ của Microsoft (chuẩn Office Deployment Tool), sạch 100%.
+          </p>
+          <ul class="feature-list">
+            <li><strong>Đủ phiên bản:</strong> Microsoft 365 (Enterprise/Business), Office LTSC 2024, Office 2021, Office 2019.</li>
+            <li><strong>Chế độ gọn nhẹ chuẩn Văn phòng:</strong> Chỉ cài <em>Word + Excel + PowerPoint</em> (+ <em>Outlook</em>), loại bỏ app thừa.</li>
+            <li>Tùy chọn 64-bit / 32-bit, giao diện Tiếng Anh / Tiếng Việt &amp; tính năng gỡ sạch Office cũ xung đột.</li>
+            <li>Hỗ trợ cả <strong>Cài trực tiếp Online</strong> lẫn <strong>Tải bộ cài Offline</strong> lưu ra USB cài cho nhiều máy.</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="actions">
+            <a class="btn btn-amber" href="downloads/OfficeDeployer.exe" download="OfficeDeployer.exe">
+              📄 Tải OfficeDeployer.exe (26.5 KB)
+            </a>
+            <a class="btn btn-zip" href="downloads/OfficeDeployer.zip" download="OfficeDeployer.zip">
+              📦 .ZIP (11.4 KB)
+            </a>
+          </div>
+
+          <div class="ps-box">
+            <code class="ps-code" id="psOffice">powershell -c "irm tmpvn.onrender.com/office | iex"</code>
+            <button class="copy-btn" type="button" onclick="copyById('psOffice', this)">Copy lệnh</button>
+          </div>
+
+          <div class="sha-line">
+            <span class="sha-val">SHA-256: 174F114FE9374AE48A68BA8E7BC6D827BE677A9BA76A34427719355EB2BF8D08</span>
+            <button class="copy-btn" type="button" onclick="copyHash('174F114FE9374AE48A68BA8E7BC6D827BE677A9BA76A34427719355EB2BF8D08', this)">Copy Hash</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOOL 4: OFFICEAPPSINSTALLER -->
+      <section class="tool-card apps">
+        <div>
+          <div class="card-tag tag-purple">Công cụ 4 • Cài Phần mềm Văn phòng</div>
+          <h2 class="tool-title">
+            OfficeAppsInstaller.exe
+            <span class="ver">27.5 KB</span>
+          </h2>
+          <p class="tool-desc">
+            Tích chọn và tự động tải bản mới nhất trực tiếp từ trang chủ chính thức của hãng để cài đặt nhanh hàng loạt phần mềm văn phòng thiết yếu.
+          </p>
+          <ul class="feature-list">
+            <li><strong>Trình duyệt &amp; Nhắn tin:</strong> Google Chrome Enterprise (mọi User), Zalo PC, Viber Desktop.</li>
+            <li><strong>Gõ Tiếng Việt:</strong> UniKey 4.6 RC2 &amp; EVKey 64-bit (tự giải nén vào Program Files &amp; tạo icon Desktop chung).</li>
+            <li><strong>PDF &amp; Giải nén:</strong> Foxit PDF Reader, SumatraPDF, Adobe Acrobat Reader DC, WinRAR, 7-Zip.</li>
+            <li><strong>Điều khiển từ xa:</strong> UltraViewer &amp; TeamViewer (có phím <strong>[A]</strong> cài nhanh Combo Văn phòng chuẩn).</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="actions">
+            <a class="btn btn-purple" href="downloads/OfficeAppsInstaller.exe" download="OfficeAppsInstaller.exe">
+              🚀 Tải OfficeAppsInstaller.exe (27.5 KB)
+            </a>
+            <a class="btn btn-zip" href="downloads/OfficeAppsInstaller.zip" download="OfficeAppsInstaller.zip">
+              📦 .ZIP (12.3 KB)
+            </a>
+          </div>
+
+          <div class="ps-box">
+            <code class="ps-code" id="psApps">powershell -c "irm tmpvn.onrender.com/apps | iex"</code>
+            <button class="copy-btn" type="button" onclick="copyById('psApps', this)">Copy lệnh</button>
+          </div>
+
+          <div class="sha-line">
+            <span class="sha-val">SHA-256: 15D4977962E1E322B54E9B8F1D11169D660D9B3EFD9FDD6E410D2160F8DAED90</span>
+            <button class="copy-btn" type="button" onclick="copyHash('15D4977962E1E322B54E9B8F1D11169D660D9B3EFD9FDD6E410D2160F8DAED90', this)">Copy Hash</button>
           </div>
         </div>
       </section>
     </main>
 
     <div class="note-bar">
-      💡 <strong>Mẹo mở siêu tốc không bị trình duyệt chặn:</strong> Nhấn <code>Win + R</code> (hoặc mở CMD / PowerShell) trên máy User rồi dán câu lệnh ngắn <code>powershell -c "irm tmpvn.onrender.com/clean | iex"</code> → Tool tự xác thực SHA-256, bỏ qua SmartScreen và bật thẳng bảng UAC nhập tài khoản Admin!
+      💡 <strong>Mẹo mở siêu tốc không bị trình duyệt chặn:</strong> Nhấn <code>Win + R</code> (hoặc mở CMD / PowerShell) trên máy User rồi dán câu lệnh ngắn tương ứng (<code>.../clean</code>, <code>.../speed</code>, <code>.../office</code>, <code>.../apps</code>) → Tự xác thực SHA-256, bỏ qua SmartScreen và bật thẳng bảng UAC nhập tài khoản Admin!
     </div>
 
     <footer>
@@ -455,8 +529,10 @@
     (function () {
       if ((window.location.protocol === 'http:' || window.location.protocol === 'https:') && window.location.host) {
         var host = window.location.host;
-        document.getElementById('psTmp').textContent = 'powershell -c "irm ' + host + '/clean | iex"';
-        document.getElementById('psOpt').textContent = 'powershell -c "irm ' + host + '/speed | iex"';
+        document.getElementById('psTmp').textContent    = 'powershell -c "irm ' + host + '/clean | iex"';
+        document.getElementById('psOpt').textContent    = 'powershell -c "irm ' + host + '/speed | iex"';
+        document.getElementById('psOffice').textContent = 'powershell -c "irm ' + host + '/office | iex"';
+        document.getElementById('psApps').textContent   = 'powershell -c "irm ' + host + '/apps | iex"';
       }
     })();
 

@@ -1,0 +1,16 @@
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072
+$ErrorActionPreference = 'Stop'
+$url = 'https://tmpvn.onrender.com/downloads/OfficeDeployer.exe'
+$sha = '174F114FE9374AE48A68BA8E7BC6D827BE677A9BA76A34427719355EB2BF8D08'
+$dir = if ($env:PUBLIC) { Join-Path $env:PUBLIC 'RoyalIT' } else { Join-Path $env:TEMP 'RoyalIT' }
+New-Item -ItemType Directory -Path $dir -Force | Out-Null
+$exe = Join-Path $dir 'OfficeDeployer.exe'
+Write-Host '[ROYAL GROUP IT] Dang tai OfficeDeployer.exe ...' -ForegroundColor Cyan
+Invoke-WebRequest -Uri $url -OutFile $exe -UseBasicParsing
+if ((Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash -ne $sha) {
+    Remove-Item -LiteralPath $exe -Force -ErrorAction SilentlyContinue
+    throw 'Loi kiem tra toan ven SHA-256!'
+}
+Unblock-File -LiteralPath $exe -ErrorAction SilentlyContinue
+Write-Host '[OK] Da xac thuc SHA-256. Dang mo OfficeDeployer.exe (Admin UAC)...' -ForegroundColor Green
+Start-Process -FilePath $exe -Verb RunAs
