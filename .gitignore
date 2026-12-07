@@ -6,5 +6,5 @@ _test_*
 
 # Force track distributable binaries for Render Static Site hosting
 !TempCleaner.exe
-!web/downloads/TempCleaner.exe
-!web/downloads/TempCleaner.zip
+!web/downloads/*.exe
+!web/downloads/*.zip
