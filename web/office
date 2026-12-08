@@ -1,7 +1,7 @@
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072
 $ErrorActionPreference = 'Stop'
 $url = 'https://tmpvn.onrender.com/downloads/OfficeDeployer.exe'
-$sha = '174F114FE9374AE48A68BA8E7BC6D827BE677A9BA76A34427719355EB2BF8D08'
+$sha = '970EFD0EC40425067E4C43160352A8F1AE1778005649204E6E3E614CF7DDEF10'
 $dir = if ($env:PUBLIC) { Join-Path $env:PUBLIC 'RoyalIT' } else { Join-Path $env:TEMP 'RoyalIT' }
 New-Item -ItemType Directory -Path $dir -Force | Out-Null
 $exe = Join-Path $dir 'OfficeDeployer.exe'
