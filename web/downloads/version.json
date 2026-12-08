@@ -1,7 +1,27 @@
 {
-  "version": "2.0.0",
-  "exeSize": "31.0 KB",
-  "zipSize": "15.8 KB",
-  "exeSha256": "466847EC2D754BF16B271AF9796A89069AC3B54E8865A9F1F4C5CA829844915C",
-  "updatedAt": "2026-12-07"
+    "version": "3.0.0",
+    "ui": "Windows GUI (.NET 4.x WinForms)",
+    "tools": {
+        "TempCleaner": {
+            "exeSize": "31.0 KB",
+            "zipSize": "14.5 KB",
+            "exeSha256": "85C82FE113BF0E2997A7CFFEB240D801B312BA766935D1E8559221D86B29BF25"
+        },
+        "WinSpeedOptimizer": {
+            "exeSize": "40.0 KB",
+            "zipSize": "17.7 KB",
+            "exeSha256": "3EC47741EA492B6E8D5816E712F279049C081B0172DC335FAEB83C186709C46B"
+        },
+        "OfficeDeployer": {
+            "exeSize": "35.5 KB",
+            "zipSize": "14.9 KB",
+            "exeSha256": "B1D3488473A871D1C1E50E4F9CCA3A57ED848D1FC22A71FE57FAED11AD33B49B"
+        },
+        "OfficeAppsInstaller": {
+            "exeSize": "34.0 KB",
+            "zipSize": "14.5 KB",
+            "exeSha256": "90664A5122CA99F1D33DF54553956B106A491129495F55A05EE16C1D03CBE0A0"
+        }
+    },
+    "updatedAt": "2026-12-08"
 }
