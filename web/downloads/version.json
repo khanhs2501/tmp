@@ -1,26 +1,27 @@
 {
-    "version": "3.0.0",
-    "ui": "Windows GUI (.NET 4.x WinForms)",
+    "version": "3.1.0",
+    "ui": "Windows GUI (.NET 4.x WinForms HiDPI)",
+    "copyright": "© Bản quyền & Phát triển độc quyền: Nguyễn Duy Khánh (ROYAL GROUP) • All Rights Reserved",
     "tools": {
         "TempCleaner": {
-            "exeSize": "31.0 KB",
-            "zipSize": "14.5 KB",
-            "exeSha256": "85C82FE113BF0E2997A7CFFEB240D801B312BA766935D1E8559221D86B29BF25"
+            "exeSize": "33.5 KB",
+            "zipSize": "15.7 KB",
+            "exeSha256": "55D3379C5D0D83862C5483CE282E84FDAE0AA43A7650C89F43E23F37BA7A47CE"
         },
         "WinSpeedOptimizer": {
-            "exeSize": "40.0 KB",
-            "zipSize": "17.7 KB",
-            "exeSha256": "3EC47741EA492B6E8D5816E712F279049C081B0172DC335FAEB83C186709C46B"
+            "exeSize": "43.5 KB",
+            "zipSize": "19.0 KB",
+            "exeSha256": "3F8AAAA617F50BC41C9712AA4B3DA26D1C094CF17C62297DC910D1EEAC8A5D76"
         },
         "OfficeDeployer": {
-            "exeSize": "35.5 KB",
-            "zipSize": "14.9 KB",
-            "exeSha256": "B1D3488473A871D1C1E50E4F9CCA3A57ED848D1FC22A71FE57FAED11AD33B49B"
+            "exeSize": "38.0 KB",
+            "zipSize": "16.0 KB",
+            "exeSha256": "66BE8A4E3F7BE7A17DFADD21245EC967A7C61520A7F401E52764D5277FD9D140"
         },
         "OfficeAppsInstaller": {
-            "exeSize": "34.0 KB",
-            "zipSize": "14.5 KB",
-            "exeSha256": "90664A5122CA99F1D33DF54553956B106A491129495F55A05EE16C1D03CBE0A0"
+            "exeSize": "36.0 KB",
+            "zipSize": "15.4 KB",
+            "exeSha256": "96E74286D3D9BA65BF1BDA96645AC20B2B1731AD8EC9F3297685E7D0042F475C"
         }
     },
     "updatedAt": "2026-12-08"
