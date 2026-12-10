@@ -1,7 +1,7 @@
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072
 $ErrorActionPreference = 'Stop'
 $url = 'https://tmpvn.onrender.com/downloads/WinSpeedOptimizer.exe'
-$sha = '3F8AAAA617F50BC41C9712AA4B3DA26D1C094CF17C62297DC910D1EEAC8A5D76'
+$sha = '70427DD4F343E118EEB61E30FEACC0262B67A9E082A952EEA30EA200AEEB1A30'
 $dir = if ($env:PUBLIC) { Join-Path $env:PUBLIC 'RoyalIT' } else { Join-Path $env:TEMP 'RoyalIT' }
 New-Item -ItemType Directory -Path $dir -Force | Out-Null
 $exe = Join-Path $dir 'WinSpeedOptimizer.exe'

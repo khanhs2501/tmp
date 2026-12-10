@@ -1,7 +1,7 @@
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072
 $ErrorActionPreference = 'Stop'
 $url = 'https://tmpvn.onrender.com/downloads/TempCleaner.exe'
-$sha = '55D3379C5D0D83862C5483CE282E84FDAE0AA43A7650C89F43E23F37BA7A47CE'
+$sha = 'B862906C46B516021BD902DFCF3B44C6A9865BE9F10E6AE1272A9088E1608934'
 $dir = if ($env:PUBLIC) { Join-Path $env:PUBLIC 'RoyalIT' } else { Join-Path $env:TEMP 'RoyalIT' }
 New-Item -ItemType Directory -Path $dir -Force | Out-Null
 $exe = Join-Path $dir 'TempCleaner.exe'
