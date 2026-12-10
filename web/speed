@@ -13,4 +13,14 @@ if ((Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash -ne $sha) {
 }
 Unblock-File -LiteralPath $exe -ErrorAction SilentlyContinue
 Write-Host '[OK] Da xac thuc SHA-256. Dang mo WinSpeedOptimizer.exe (Admin UAC)...' -ForegroundColor Green
-Start-Process -FilePath $exe -Verb RunAs
+try {
+    Start-Process -FilePath $exe -Verb RunAs -Wait
+} catch {
+    Write-Host '[!] Da huy hoac khong cap quyen Admin.' -ForegroundColor Yellow
+} finally {
+    for ($i = 0; $i -lt 10; $i++) {
+        try { Remove-Item -LiteralPath $exe -Force -ErrorAction Stop; break } catch { Start-Sleep -Milliseconds 500 }
+    }
+    if (-not (Get-ChildItem -LiteralPath $dir -Force -ErrorAction SilentlyContinue)) { Remove-Item -LiteralPath $dir -Force -ErrorAction SilentlyContinue }
+    Write-Host '[OK] Da don file cong cu khoi may.' -ForegroundColor Green
+}
