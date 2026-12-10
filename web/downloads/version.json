@@ -1,28 +1,28 @@
 {
-    "version": "3.1.0",
-    "ui": "Windows GUI (.NET 4.x WinForms HiDPI)",
-    "copyright": "© Bản quyền & Phát triển độc quyền: Nguyễn Duy Khánh (ROYAL GROUP) • All Rights Reserved",
-    "tools": {
-        "TempCleaner": {
-            "exeSize": "33.5 KB",
-            "zipSize": "15.7 KB",
-            "exeSha256": "55D3379C5D0D83862C5483CE282E84FDAE0AA43A7650C89F43E23F37BA7A47CE"
-        },
-        "WinSpeedOptimizer": {
-            "exeSize": "43.5 KB",
-            "zipSize": "19.0 KB",
-            "exeSha256": "3F8AAAA617F50BC41C9712AA4B3DA26D1C094CF17C62297DC910D1EEAC8A5D76"
-        },
-        "OfficeDeployer": {
-            "exeSize": "38.0 KB",
-            "zipSize": "16.0 KB",
-            "exeSha256": "66BE8A4E3F7BE7A17DFADD21245EC967A7C61520A7F401E52764D5277FD9D140"
-        },
-        "OfficeAppsInstaller": {
-            "exeSize": "36.0 KB",
-            "zipSize": "15.4 KB",
-            "exeSha256": "96E74286D3D9BA65BF1BDA96645AC20B2B1731AD8EC9F3297685E7D0042F475C"
-        }
-    },
-    "updatedAt": "2026-12-08"
+    "version":  "3.2.0",
+    "ui":  "Windows GUI (.NET 4.x WinForms HiDPI)",
+    "copyright":  "© Nguyễn Duy Khánh (ROYAL GROUP)",
+    "tools":  {
+                  "TempCleaner":  {
+                                      "exeSize":  "34.0 KB",
+                                      "zipSize":  "15.7 KB",
+                                      "exeSha256":  "B862906C46B516021BD902DFCF3B44C6A9865BE9F10E6AE1272A9088E1608934"
+                                  },
+                  "WinSpeedOptimizer":  {
+                                            "exeSize":  "43.5 KB",
+                                            "zipSize":  "19.1 KB",
+                                            "exeSha256":  "70427DD4F343E118EEB61E30FEACC0262B67A9E082A952EEA30EA200AEEB1A30"
+                                        },
+                  "OfficeDeployer":  {
+                                         "exeSize":  "38.0 KB",
+                                         "zipSize":  "16.0 KB",
+                                         "exeSha256":  "9290D66571EFE7416FF7ED772B4AB7E7715B776B13DD6FC596A6193C7D45A280"
+                                     },
+                  "OfficeAppsInstaller":  {
+                                              "exeSize":  "36.0 KB",
+                                              "zipSize":  "15.4 KB",
+                                              "exeSha256":  "0D2A73D0ECCF77DD9BF1F4507DE0940FCF892265F6EC9CD752675C185863893A"
+                                          }
+              },
+    "updatedAt":  "2026-12-08"
 }
