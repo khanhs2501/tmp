@@ -650,6 +650,7 @@ namespace TempCleaner
             header.Padding = new Padding(20, 10, 20, 8);
 
             Label lblTitle = new Label();
+            lblTitle.UseMnemonic = false;
             lblTitle.Text = "DỌN DẸP FILE & THƯ MỤC TẠM TOÀN Ổ ĐĨA";
             lblTitle.Font = new Font("Segoe UI", 13.5f, FontStyle.Bold);
             lblTitle.ForeColor = Color.White;
@@ -657,6 +658,7 @@ namespace TempCleaner
             lblTitle.Height = 30;
 
             Label lblSub = new Label();
+            lblSub.UseMnemonic = false;
             lblSub.Text = "Quyền Admin: " + AdminName + "   •   Khóa cứng an toàn: Chỉ quét ổ cứng vật lý trên máy (Chặn 100% File Server & Ổ mạng)";
             lblSub.Font = new Font("Segoe UI", 9f, FontStyle.Regular);
             lblSub.ForeColor = Color.FromArgb(52, 211, 153);
@@ -675,7 +677,7 @@ namespace TempCleaner
             lblFooter = new Label();
             lblFooter.Dock = DockStyle.Fill;
             lblFooter.TextAlign = ContentAlignment.MiddleCenter;
-            lblFooter.Text = "© Bản quyền & Phát triển độc quyền: Nguyễn Duy Khánh (ROYAL GROUP) • All Rights Reserved";
+            lblFooter.Text = "© Nguyễn Duy Khánh (ROYAL GROUP)";
             lblFooter.Font = new Font("Segoe UI", 8.8f, FontStyle.Bold);
             lblFooter.ForeColor = Color.FromArgb(52, 211, 153);
             footerBar.Controls.Add(lblFooter);
@@ -722,7 +724,8 @@ namespace TempCleaner
             btnRow.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
 
             btnRescan = new Button();
-            btnRescan.Text = "🔄 QUÉT LẠI FILE TẠM";
+            btnRescan.UseMnemonic = false;
+            btnRescan.Text = "↻  QUÉT LẠI FILE TẠM";
             btnRescan.Font = new Font("Segoe UI", 9.8f, FontStyle.Bold);
             btnRescan.Dock = DockStyle.Fill;
             btnRescan.Margin = new Padding(0, 2, 8, 0);
@@ -734,7 +737,8 @@ namespace TempCleaner
             btnRescan.Click += delegate { StartScanAsync(); };
 
             btnClean = new Button();
-            btnClean.Text = "🗑️ DỌN DẸP & XÓA SẠCH FILE TẠM NGAY";
+            btnClean.UseMnemonic = false;
+            btnClean.Text = "▶  DỌN DẸP & XÓA SẠCH FILE TẠM NGAY";
             btnClean.Font = new Font("Segoe UI", 10.8f, FontStyle.Bold);
             btnClean.Dock = DockStyle.Fill;
             btnClean.Margin = new Padding(6, 2, 0, 0);
@@ -758,16 +762,17 @@ namespace TempCleaner
             // Top Stat Cards Panel
             Panel statsPanel = new Panel();
             statsPanel.Dock = DockStyle.Top;
-            statsPanel.Height = 88;
-            statsPanel.Padding = new Padding(18, 12, 18, 8);
+            statsPanel.Height = 92;
+            statsPanel.Padding = new Padding(18, 10, 18, 8);
 
             TableLayoutPanel cardsGrid = new TableLayoutPanel();
             cardsGrid.Dock = DockStyle.Fill;
             cardsGrid.ColumnCount = 3;
             cardsGrid.RowCount = 1;
-            cardsGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 34f));
-            cardsGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33f));
-            cardsGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33f));
+            cardsGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33f));
+            cardsGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33f));
+            cardsGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.34f));
+            cardsGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
 
             cardsGrid.Controls.Add(CreateStatCard("Ổ CỨNG VẬT LÝ QUÉT", "Đang kiểm tra...", Color.FromArgb(2, 132, 199), out lblDrivesVal), 0, 0);
             cardsGrid.Controls.Add(CreateStatCard("SỐ MỤC TẠM PHÁT HIỆN", "0 thư mục • 0 file", Color.FromArgb(30, 41, 59), out lblCountVal), 1, 0);
@@ -811,27 +816,38 @@ namespace TempCleaner
         {
             Panel card = new Panel();
             card.Dock = DockStyle.Fill;
-            card.Margin = new Padding(4, 0, 4, 0);
-            card.Padding = new Padding(12, 8, 10, 6);
+            card.Margin = new Padding(5, 0, 5, 0);
             card.BackColor = Color.White;
             card.BorderStyle = BorderStyle.FixedSingle;
 
+            TableLayoutPanel inner = new TableLayoutPanel();
+            inner.Dock = DockStyle.Fill;
+            inner.Padding = new Padding(6, 6, 6, 6);
+            inner.ColumnCount = 1;
+            inner.RowCount = 2;
+            inner.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
+            inner.RowStyles.Add(new RowStyle(SizeType.Percent, 42f));
+            inner.RowStyles.Add(new RowStyle(SizeType.Percent, 58f));
+
             Label lblCap = new Label();
+            lblCap.UseMnemonic = false;
             lblCap.Text = title;
-            lblCap.Font = new Font("Segoe UI", 8f, FontStyle.Bold);
+            lblCap.Font = new Font("Segoe UI", 8.2f, FontStyle.Bold);
             lblCap.ForeColor = Color.FromArgb(100, 116, 139);
-            lblCap.Dock = DockStyle.Top;
-            lblCap.Height = 18;
+            lblCap.Dock = DockStyle.Fill;
+            lblCap.TextAlign = ContentAlignment.MiddleCenter;
 
             valueLabel = new Label();
+            valueLabel.UseMnemonic = false;
             valueLabel.Text = initialValue;
-            valueLabel.Font = new Font("Segoe UI", 12f, FontStyle.Bold);
+            valueLabel.Font = new Font("Segoe UI", 12.2f, FontStyle.Bold);
             valueLabel.ForeColor = valueColor;
             valueLabel.Dock = DockStyle.Fill;
-            valueLabel.TextAlign = ContentAlignment.MiddleLeft;
+            valueLabel.TextAlign = ContentAlignment.MiddleCenter;
 
-            card.Controls.Add(valueLabel);
-            card.Controls.Add(lblCap);
+            inner.Controls.Add(lblCap, 0, 0);
+            inner.Controls.Add(valueLabel, 0, 1);
+            card.Controls.Add(inner);
             return card;
         }
 
@@ -841,7 +857,7 @@ namespace TempCleaner
             isBusy = true;
             btnRescan.Enabled = false;
             btnClean.Enabled = false;
-            btnClean.Text = "⏳ ĐANG QUÉT FILE TẠM... VUI LÒNG ĐỢI";
+            btnClean.Text = "ĐANG QUÉT FILE TẠM... VUI LÒNG ĐỢI";
             btnClean.BackColor = Color.FromArgb(148, 163, 184);
             lvItems.Items.Clear();
             progressBar.Style = ProgressBarStyle.Marquee;
@@ -882,12 +898,12 @@ namespace TempCleaner
                     if (hasItems)
                     {
                         btnClean.BackColor = Color.FromArgb(16, 185, 129);
-                        btnClean.Text = string.Format("🗑️ DỌN DẸP & XÓA SẠCH FILE TẠM NGAY ({0})", Program.FormatBytes(totalFoundBytes));
+                        btnClean.Text = string.Format("▶  DỌN DẸP & XÓA SẠCH FILE TẠM NGAY ({0})", Program.FormatBytes(totalFoundBytes));
                     }
                     else
                     {
                         btnClean.BackColor = Color.FromArgb(100, 116, 139);
-                        btnClean.Text = "✓ MÁY ĐÃ SẠCH — KHÔNG CÓ FILE TẠM CẦN XÓA";
+                        btnClean.Text = "✓  MÁY ĐÃ SẠCH — KHÔNG CÓ FILE TẠM CẦN XÓA";
                     }
                 });
             });
@@ -910,7 +926,7 @@ namespace TempCleaner
 
                 if (i < 300)
                 {
-                    ListViewItem lvi = new ListViewItem("📁 Thư mục tạm");
+                    ListViewItem lvi = new ListViewItem("[Thư mục tạm]");
                     lvi.SubItems.Add(Program.FormatBytes(f.SizeBytes));
                     lvi.SubItems.Add(string.Format("{0:N0}", f.NestedFileCount));
                     lvi.SubItems.Add(f.Path + (f.KeepRootContainer ? "  [Dọn sạch bên trong]" : ""));
@@ -926,7 +942,7 @@ namespace TempCleaner
 
                 if (i < 300)
                 {
-                    ListViewItem lvi = new ListViewItem("📄 File tạm rời");
+                    ListViewItem lvi = new ListViewItem("[File tạm rời]");
                     lvi.SubItems.Add(Program.FormatBytes(fi.SizeBytes));
                     lvi.SubItems.Add("1");
                     lvi.SubItems.Add(fi.Path);
