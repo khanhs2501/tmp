@@ -1,0 +1,15 @@
+# OfficeAppsInstaller - Tool Tải & Cài Đặt Tự Động Phần Mềm Văn Phòng (Admin)
+
+Công cụ độc lập (`OfficeAppsInstaller.exe`), chạy quyền **Administrator**, tự động tải trực tiếp bản mới nhất từ trang chủ chính thức của từng hãng và cài đặt tự động (hoặc tải bộ cài lưu Offline):
+1. Google Chrome 64-bit Enterprise (Cài chung cho mọi User trên máy)
+2. Zalo PC (`zalo.me`)
+3. Viber Desktop (`viber.com`)
+4. UniKey 4.6 RC2 64-bit (`unikey.org` + tạo sẵn biểu tượng ngoài Desktop chung)
+5. EVKey 64-bit (GitHub chính thức Lâm Quang Minh + tạo sẵn biểu tượng ngoài Desktop chung)
+6. Foxit PDF Reader (`foxit.com`)
+7. SumatraPDF 64-bit (`sumatrapdfreader.org`)
+8. Adobe Acrobat Reader DC (`adobe.com`)
+9. WinRAR 64-bit (`rarlab.com`)
+10. 7-Zip 64-bit (Mã nguồn mở miễn phí 100%)
+11. UltraViewer (`ultraviewer.net`)
+12. TeamViewer 64-bit (`teamviewer.com`)
