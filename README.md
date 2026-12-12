@@ -12,10 +12,10 @@ Mỗi lệnh tự tải bản mới nhất, xác thực toàn vẹn `SHA-256`, m
 
 | Công cụ | Chức năng chính | Lệnh chạy nhanh |
 |---|---|---|
-| **TempCleaner** | Quét đa luồng & dọn sạch file/thư mục tạm toàn ổ cứng vật lý | `powershell -c "irm tmpvn.onrender.com/clean | iex"` |
-| **WinSpeedOptimizer** | Xả RAM, High/Ultimate Performance, tăng tốc UI, SSD TRIM & Startup | `powershell -c "irm tmpvn.onrender.com/speed | iex"` |
-| **OfficeDeployer** | Cài Microsoft Office gốc từ CDN Microsoft (3 nhóm ODT + Visio/Project) | `powershell -c "irm tmpvn.onrender.com/office | iex"` |
-| **OfficeAppsInstaller** | Tải & cài tự động 12 phần mềm văn phòng (tự báo app đã cài) | `powershell -c "irm tmpvn.onrender.com/apps | iex"` |
+| **TempCleaner** | Quét đa luồng & dọn sạch file/thư mục tạm toàn ổ cứng vật lý | `powershell -c "irm tmpvn.onrender.com/clean \| iex"` |
+| **WinSpeedOptimizer** | Xả RAM, High/Ultimate Performance, tăng tốc UI, SSD TRIM & Startup | `powershell -c "irm tmpvn.onrender.com/speed \| iex"` |
+| **OfficeDeployer** | Cài Microsoft Office gốc từ CDN Microsoft (3 nhóm ODT + Visio/Project) | `powershell -c "irm tmpvn.onrender.com/office \| iex"` |
+| **OfficeAppsInstaller** | Tải & cài tự động 12 phần mềm văn phòng (tự báo app đã cài) | `powershell -c "irm tmpvn.onrender.com/apps \| iex"` |
 
 ---
 
