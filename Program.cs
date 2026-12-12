@@ -671,16 +671,23 @@ namespace TempCleaner
             // Exclusive Copyright Footer Strip (Chân trang bản quyền)
             footerBar = new Panel();
             footerBar.Dock = DockStyle.Bottom;
-            footerBar.Height = 30;
+            footerBar.Height = 32;
             footerBar.BackColor = Color.FromArgb(15, 23, 42);
 
+            Panel footerAccent = new Panel();
+            footerAccent.Dock = DockStyle.Top;
+            footerAccent.Height = 2;
+            footerAccent.BackColor = Color.FromArgb(16, 185, 129);
+
             lblFooter = new Label();
+            lblFooter.UseMnemonic = false;
             lblFooter.Dock = DockStyle.Fill;
             lblFooter.TextAlign = ContentAlignment.MiddleCenter;
-            lblFooter.Text = "© Nguyễn Duy Khánh (ROYAL GROUP)";
-            lblFooter.Font = new Font("Segoe UI", 8.8f, FontStyle.Bold);
-            lblFooter.ForeColor = Color.FromArgb(52, 211, 153);
+            lblFooter.Text = "© 2027 Nguyễn Duy Khánh. All rights reserved.";
+            lblFooter.Font = new Font("Segoe UI", 8.8f, FontStyle.Regular);
+            lblFooter.ForeColor = Color.FromArgb(226, 232, 240);
             footerBar.Controls.Add(lblFooter);
+            footerBar.Controls.Add(footerAccent);
 
             // Bottom Action Bar (100% Dock + TableLayoutPanel so Clean Button never clips off-screen)
             Panel bottom = new Panel();
@@ -1090,7 +1097,7 @@ namespace TempCleaner
                     Rectangle rescanRect = GetBoundsInForm(f, f.DebugRescanButton);
                     bool cleanVisible = cleanRect.Left >= 0 && cleanRect.Right <= f.ClientSize.Width && cleanRect.Top >= 0 && cleanRect.Bottom <= f.ClientSize.Height && cleanRect.Width >= 250;
                     bool rescanVisible = rescanRect.Left >= 0 && rescanRect.Right <= f.ClientSize.Width && rescanRect.Top >= 0 && rescanRect.Bottom <= f.ClientSize.Height && rescanRect.Width >= 150;
-                    bool footerBottom = f.DebugFooterBar.Bottom == f.ClientSize.Height && f.DebugFooterLabel.Text.Contains("ROYAL GROUP");
+                    bool footerBottom = f.DebugFooterBar.Bottom == f.ClientSize.Height && f.DebugFooterLabel.Text.Contains("2027 Nguyễn Duy Khánh");
                     Console.WriteLine(string.Format("TempCleaner GUI v3.1 OK | Form={0}x{1} | Rescan=({2},{3},{4}x{5}) | Clean=({6},{7},{8}x{9}) | FooterY={10}..{11}",
                         f.ClientSize.Width, f.ClientSize.Height,
                         rescanRect.X, rescanRect.Y, rescanRect.Width, rescanRect.Height,
