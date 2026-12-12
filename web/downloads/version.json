@@ -1,28 +1,28 @@
 {
-    "version":  "3.2.0",
+    "version":  "3.2.1",
     "ui":  "Windows GUI (.NET 4.x WinForms HiDPI)",
-    "copyright":  "© Nguyễn Duy Khánh (ROYAL GROUP)",
+    "copyright":  "© 2027 Nguyễn Duy Khánh. All rights reserved.",
     "tools":  {
                   "TempCleaner":  {
                                       "exeSize":  "34.0 KB",
                                       "zipSize":  "15.7 KB",
-                                      "exeSha256":  "B862906C46B516021BD902DFCF3B44C6A9865BE9F10E6AE1272A9088E1608934"
+                                      "exeSha256":  "1B5553340D1EF713EBE8476EF2C82636589DDEC68C898851778C4DEC03DC1A64"
                                   },
                   "WinSpeedOptimizer":  {
-                                            "exeSize":  "43.5 KB",
-                                            "zipSize":  "19.1 KB",
-                                            "exeSha256":  "70427DD4F343E118EEB61E30FEACC0262B67A9E082A952EEA30EA200AEEB1A30"
+                                            "exeSize":  "44.0 KB",
+                                            "zipSize":  "0.0 KB",
+                                            "exeSha256":  "E32F0FDF1818E14A0B4D58DFE4A5CA3155B23B2ED62A2B66B624363E952D81CD"
                                         },
                   "OfficeDeployer":  {
-                                         "exeSize":  "38.0 KB",
+                                         "exeSize":  "38.5 KB",
                                          "zipSize":  "16.0 KB",
-                                         "exeSha256":  "9290D66571EFE7416FF7ED772B4AB7E7715B776B13DD6FC596A6193C7D45A280"
+                                         "exeSha256":  "CD6B4DF2F9EDCAE3979FD7DDD0A919A0107650A3642226A654A5CBF02CFFA00C"
                                      },
                   "OfficeAppsInstaller":  {
                                               "exeSize":  "36.0 KB",
                                               "zipSize":  "15.4 KB",
-                                              "exeSha256":  "0D2A73D0ECCF77DD9BF1F4507DE0940FCF892265F6EC9CD752675C185863893A"
+                                              "exeSha256":  "7A3B6D3F1605D102EB1A7AE3132169BA212B8F33811270359ACCF50025675F46"
                                           }
               },
-    "updatedAt":  "2026-12-08"
+    "updatedAt":  "2026-12-12"
 }
